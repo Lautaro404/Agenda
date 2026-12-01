@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Girlie">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffc8e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<title>Girlie · Agenda de turnos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Pacifico&display=swap">
+<style>
+:root{--paper:#ffe9f3;--ink:#5a1a3c;--line:#e0529c;--soft:#ffc8e0;--accent:#ff4fa3;--hi:#ffd1e8;--card:#fff7fb;--mute:#a05b82;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2a1020;--ink:#ffe3f1;--line:#ff7ab8;--soft:#4a2038;--accent:#ff6fb5;--hi:#7a2a58;--card:#3a1830;--mute:#d49ab9;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#2a1020;--ink:#ffe3f1;--line:#ff7ab8;--soft:#4a2038;--accent:#ff6fb5;--hi:#7a2a58;--card:#3a1830;--mute:#d49ab9;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{margin:0;font-size:28px;letter-spacing:-1px;text-transform:uppercase;background:var(--hi);color:#1b1b1b;padding:2px 10px;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}
+h1 small{font-size:12px;letter-spacing:0;font-weight:400}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);padding:6px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+button:hover{background:var(--hi);color:#1b1b1b}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+button.on{background:var(--ink);color:var(--paper)}
+.range{font-weight:700;min-width:190px;text-align:center;text-transform:uppercase}
+.scroll{overflow-x:auto;border:3px solid var(--line);background:var(--card);box-shadow:6px 6px 0 var(--line)}
+.grid{display:grid;grid-template-columns:64px repeat(7,minmax(120px,1fr));min-width:920px}
+.grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:54px;padding:4px 6px;font-size:12px}
+.grid>div:nth-child(8n){border-right:0}
+.h{background:var(--ink);color:var(--paper);font-weight:700;text-transform:uppercase;min-height:auto!important;text-align:center;border-color:var(--paper)!important}
+.h.today{background:var(--accent);color:#1b1b1b}
+.h b{display:block;font-size:18px}
+.hr{background:var(--soft);font-weight:700;text-align:right;color:var(--ink)}
+.c{cursor:pointer;overflow:hidden}
+.c:hover{background:color-mix(in srgb,var(--hi) 45%,transparent)}
+.c.past{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--soft) 6px 7px);cursor:not-allowed;color:var(--mute)}
+.c.todaycol{background-color:color-mix(in srgb,var(--hi) 18%,transparent)}
+.c.full{background:var(--hi);color:#1b1b1b;border-left:5px solid var(--accent)}
+.c.full.rec{background:var(--accent);border-left-color:#1b1b1b}
+.c.full b{display:block;font-size:13px;line-height:1.2}
+.c.full span{display:block;line-height:1.25;opacity:.85}
+.cal{max-width:520px;border:3px solid var(--line);background:var(--card);box-shadow:6px 6px 0 var(--line);padding:12px}
+.cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cgrid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);aspect-ratio:1;padding:4px;font-size:13px;position:relative}
+.cgrid .dn{aspect-ratio:auto;background:var(--ink);color:var(--paper);text-align:center;font-weight:700;padding:3px;font-size:11px;text-transform:uppercase}
+.cgrid .d{cursor:pointer}
+.cgrid .d:hover{outline:3px solid var(--accent);outline-offset:-3px}
+.cgrid .d.has{background:var(--hi);color:#1b1b1b;font-weight:700}
+.cgrid .d.has::after{content:attr(data-n);position:absolute;right:4px;bottom:3px;background:var(--ink);color:var(--paper);font-size:10px;padding:0 5px}
+.cgrid .d.today{box-shadow:inset 0 0 0 3px var(--accent)}
+.cgrid .out{background:transparent}
+.legend{margin-top:12px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;background:var(--hi);border:1px solid var(--line);vertical-align:middle;margin-right:4px}
+dialog{border:3px solid var(--line);background:var(--card);color:var(--ink);padding:18px;box-shadow:8px 8px 0 var(--line);width:min(400px,92vw);font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 4px;font-size:18px;text-transform:uppercase}
+dialog p{margin:0 0 12px;color:var(--mute);font-size:13px}
+label{display:block;font-size:12px;text-transform:uppercase;font-weight:700;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;padding:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+textarea{resize:vertical;min-height:70px}
+.chk{display:flex;gap:8px;align-items:center;text-transform:none;margin-top:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.del{background:var(--accent);color:#1b1b1b}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+/* ===== Girlie ===== */
+body{font-family:"Quicksand","Nunito","Trebuchet MS",system-ui,sans-serif;font-weight:500;background-image:radial-gradient(#fff 1.5px,transparent 2.5px),radial-gradient(var(--accent) 1.5px,transparent 2.5px),linear-gradient(160deg,var(--paper),var(--soft));background-size:46px 46px,83px 83px,100% 100%;background-position:0 0,27px 31px,0 0;background-attachment:fixed}
+h1{font-family:"Pacifico","Brush Script MT",cursive;font-weight:400;text-transform:none;font-size:32px;letter-spacing:0;color:#fff;background:linear-gradient(90deg,#ff7ab8,#ffa6d2,#ff7ab8);border:3px solid #fff;border-radius:999px;padding:4px 22px;box-shadow:0 6px 18px rgba(255,79,163,.45);text-shadow:0 2px 0 rgba(160,30,100,.35)}
+h1::before{content:"✨ ";display:inline-block;animation:tw 2.4s ease-in-out infinite}
+h1::after{content:" 💖";display:inline-block;animation:tw 2.4s ease-in-out .8s infinite}
+h1 small{font-family:"Quicksand",sans-serif;font-weight:700;opacity:.95}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){h1::before,h1::after{animation:none}}
+button{border-radius:999px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;color:var(--ink)}
+button:hover{background:linear-gradient(135deg,#ffb3d9,#ff8cc6);color:#fff}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button.on,button.on:hover{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-color:#fff;box-shadow:0 3px 0 #c7357f}
+.del{background:#ff8fa8;color:#fff}
+.range{font-family:"Pacifico",cursive;font-weight:400;text-transform:none;font-size:17px;color:var(--accent)}
+.scroll,.cal,dialog{border:3px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(224,82,156,.3)}
+.grid>div{border-right-color:var(--soft);border-bottom-color:var(--soft)}
+.h{background:linear-gradient(135deg,#ff7ab8,#ffb0d6);color:#fff;border-color:rgba(255,255,255,.55)!important;text-shadow:0 1px 0 rgba(160,30,100,.3)}
+.h.today{background:linear-gradient(135deg,#ff2f92,#ff7ab8);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hr{background:var(--soft);color:var(--ink)}
+.c.full{position:relative;background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);border-left:5px solid var(--accent);border-radius:0 14px 14px 0}
+.c.full.rec{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-left-color:#fff}
+.c.full::after{content:"✦";position:absolute;right:6px;top:3px;font-size:11px;color:var(--accent)}
+.c.full.rec::after{color:#fff}
+.cgrid{border-color:var(--soft)}
+.cgrid>div{border-right-color:var(--soft);border-bottom-color:var(--soft)}
+.cgrid .dn{background:linear-gradient(135deg,#ff7ab8,#ffb0d6);color:#fff}
+.cgrid .d.has{background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);border-radius:14px}
+.cgrid .d.has::before{content:"♡";position:absolute;left:5px;bottom:3px;font-size:12px;color:var(--accent)}
+.cgrid .d.has::after{background:var(--accent);color:#fff;border-radius:999px}
+.cgrid .d.today{box-shadow:inset 0 0 0 3px var(--accent);border-radius:14px}
+.cgrid .d:hover{border-radius:14px}
+.legend i{border-radius:50%;border-color:var(--accent)}
+dialog h2::after{content:" 💖"}
+input[type=text],textarea{border-radius:14px;border-color:var(--line)}
+input:focus,textarea:focus{outline:3px solid var(--soft)}
+#lg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(255,200,224,.94)}
+#lg[hidden]{display:none}
+input[type=email],input[type=password]{width:100%;font:inherit;padding:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Girlie <small>agenda de turnos</small></h1>
+ <div class="bar">
+  <button id="tw" class="on">Semana</button>
+  <button id="tc">Calendario</button>
+  <button id="th" title="Cambiar tema">◐</button>
+  <span id="sy" style="font-size:12px;color:var(--mute)"></span>
+  <button id="so" title="Cerrar sesión">Salir</button>
+ </div>
+</header>
+
+<section id="vw">
+ <div class="bar" style="margin-bottom:12px">
+  <button id="pw">←</button><span class="range" id="rw"></span><button id="nw">→</button><button id="td">Hoy</button>
+ </div>
+ <div class="scroll"><div class="grid" id="g"></div></div>
+ <p class="note">Tocá una celda libre para agendar. Los turnos fijos (↻) se repiten todas las semanas y los demás se borran solos cuando pasa su horario.</p>
+</section>
+
+<section id="vc" hidden>
+ <div class="cal">
+  <div class="top"><button id="pm">←</button><b class="range" id="rm"></b><button id="nm">→</button></div>
+  <div class="cgrid" id="cg"></div>
+  <div class="legend"><i></i>Día con al menos una visita (el número indica cuántas). Tocá un día para ver su semana.</div>
+ </div>
+</section>
+</div>
+
+<div id="lg" hidden>
+ <div class="cal" style="max-width:340px;width:90%">
+  <h2 style="margin:0 0 10px;font-family:Pacifico,cursive;font-weight:400;color:var(--accent)">Girlie 💖</h2>
+  <label for="em">Email</label><input type="email" id="em" autocomplete="username">
+  <label for="pw">Contraseña</label><input type="password" id="pw" autocomplete="current-password">
+  <p id="le" style="color:#d12a6b;font-size:13px;min-height:18px;margin:8px 0"></p>
+  <button id="lb" class="on" style="width:100%">Entrar</button>
+  <button id="lr" style="width:100%;margin-top:10px">Crear cuenta nueva</button>
+ </div>
+</div>
+<dialog id="dlg">
+ <h2 id="dt">Nuevo turno</h2><p id="ds"></p>
+ <label for="who">Quién viene</label><input type="text" id="who" maxlength="60">
+ <label for="what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
+ <label class="chk"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
+ <div class="acts">
+  <button id="bd" class="del">Borrar</button><button id="bc">Cancelar</button><button id="bs" class="on">Guardar</button>
+ </div>
+</dialog>
+
+<script>
+(function(){
+var KEY="grilie.v1",H0=8,H1=20;
+var DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+var MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+var appts=[];
+try{appts=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(appts))appts=[];}catch(e){appts=[];}
+var SUPABASE_URL="PEGAR_URL_AQUI",SUPABASE_KEY="PEGAR_CLAVE_AQUI";
+var sb=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(appts));}catch(e){}}
+function sy(t){document.getElementById("sy").textContent=t;}
+function put(a){save();if(!sb)return;sb.from("turnos").upsert(a).then(function(r){if(r.error)sy("⚠ No se pudo guardar");});}
+function del(a){appts=appts.filter(function(x){return x.id!==a.id;});save();if(!sb)return;sb.from("turnos").delete().eq("id",a.id).then(function(){});}
+function pad(n){return n<10?"0"+n:""+n;}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function wd(d){return (d.getDay()+6)%7;}
+function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-wd(x));return x;}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function slotEnd(ds,h){var d=parse(ds);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h+1);}
+function purge(){
+ var now=new Date(),gone=appts.filter(function(a){return !a.rec&&slotEnd(a.date,a.hour)<=now;});
+ gone.forEach(function(a){del(a);});
+ return gone.length>0;
+}
+function at(ds,h){
+ var i,a,d=parse(ds);
+ for(i=0;i<appts.length;i++){a=appts[i];if(!a.rec&&a.date===ds&&a.hour===h)return a;}
+ for(i=0;i<appts.length;i++){a=appts[i];if(a.rec&&a.hour===h&&wd(parse(a.date))===wd(d)&&parse(a.date)<=d)return a;}
+ return null;
+}
+function countDay(ds){
+ var c=0,h;for(h=H0;h<H1;h++){if(at(ds,h))c++;}return c;
+}
+var view="w",wk=monday(new Date()),cm=new Date(new Date().getFullYear(),new Date().getMonth(),1),cur=null;
+var $=function(id){return document.getElementById(id);};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+
+function renderWeek(){
+ var g=$("g");g.innerHTML="";
+ var tds=ymd(new Date()),now=new Date(),i,h;
+ var end=addDays(wk,6);
+ $("rw").textContent=wk.getDate()+" "+MN[wk.getMonth()].slice(0,3)+" – "+end.getDate()+" "+MN[end.getMonth()].slice(0,3)+" "+end.getFullYear();
+ g.appendChild(el("div","h","Hora"));
+ for(i=0;i<7;i++){
+  var d=addDays(wk,i),hd=el("div","h"+(ymd(d)===tds?" today":""));
+  hd.appendChild(document.createTextNode(DN[i]));hd.appendChild(el("b","",d.getDate()));g.appendChild(hd);
+ }
+ for(h=H0;h<H1;h++){
+  g.appendChild(el("div","hr",pad(h)+":00"));
+  for(i=0;i<7;i++){
+   (function(i,h){
+    var ds=ymd(addDays(wk,i)),a=at(ds,h),past=slotEnd(ds,h)<=now;
+    var c=el("div","c"+(ds===tds?" todaycol":"")+(past?" past":"")+(a?" full"+(a.rec?" rec":""):""));
+    if(a){c.appendChild(el("b","",(a.rec?"↻ ":"")+a.who));if(a.what)c.appendChild(el("span","",a.what));}
+    if(!past||a){c.onclick=function(){openDlg(ds,h);};}
+    g.appendChild(c);
+   })(i,h);
+  }
+ }
+}
+function renderCal(){
+ var g=$("cg");g.innerHTML="";
+ $("rm").textContent=MN[cm.getMonth()]+" "+cm.getFullYear();
+ DN.forEach(function(n){g.appendChild(el("div","dn",n));});
+ var first=new Date(cm.getFullYear(),cm.getMonth(),1),off=wd(first),i;
+ for(i=0;i<off;i++)g.appendChild(el("div","out"));
+ var days=new Date(cm.getFullYear(),cm.getMonth()+1,0).getDate(),tds=ymd(new Date());
+ for(i=1;i<=days;i++){
+  (function(i){
+   var d=new Date(cm.getFullYear(),cm.getMonth(),i),ds=ymd(d),n=countDay(ds);
+   var c=el("div","d"+(n?" has":"")+(ds===tds?" today":""),i);
+   if(n)c.setAttribute("data-n",n);
+   c.onclick=function(){wk=monday(d);show("w");};
+   g.appendChild(c);
+  })(i);
+ }
+}
+function show(v){
+ view=v;$("vw").hidden=v!=="w";$("vc").hidden=v!=="c";
+ $("tw").className=v==="w"?"on":"";$("tc").className=v==="c"?"on":"";
+ if(v==="w")renderWeek();else renderCal();
+}
+function openDlg(ds,h){
+ var a=at(ds,h),d=parse(ds);
+ cur={ds:ds,h:h,a:a};
+ $("dt").textContent=a?"Editar turno":"Nuevo turno";
+ $("ds").textContent=DN[wd(d)]+" "+d.getDate()+" de "+MN[d.getMonth()]+" · "+pad(h)+":00";
+ $("who").value=a?a.who:"";$("what").value=a?a.what:"";$("rec").checked=a?!!a.rec:false;
+ $("bd").style.display=a?"":"none";
+ $("dlg").showModal();$("who").focus();
+}
+$("bs").onclick=function(){
+ var who=$("who").value.trim();if(!who){$("who").focus();return;}
+ var what=$("what").value.trim(),rec=$("rec").checked;
+ if(cur.a){
+  cur.a.who=who;cur.a.what=what;
+  if(cur.a.rec!==rec){cur.a.rec=rec;if(rec)cur.a.date=cur.ds;}
+ }else{
+  cur.a={id:Date.now()+""+Math.random().toString(36).slice(2,8),date:cur.ds,hour:cur.h,who:who,what:what,rec:rec};appts.push(cur.a);
+ }
+ put(cur.a);$("dlg").close();show(view);
+};
+$("bd").onclick=function(){
+ var msg=cur.a.rec?"Es un turno fijo: se borrará de todas las semanas. ¿Continuar?":"¿Borrar este turno?";
+ if(!window.confirm(msg))return;
+ del(cur.a);$("dlg").close();show(view);
+};
+$("bc").onclick=function(){$("dlg").close();};
+$("tw").onclick=function(){show("w");};
+$("tc").onclick=function(){show("c");};
+$("pw").onclick=function(){wk=addDays(wk,-7);renderWeek();};
+$("nw").onclick=function(){wk=addDays(wk,7);renderWeek();};
+$("td").onclick=function(){wk=monday(new Date());renderWeek();};
+$("pm").onclick=function(){cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);renderCal();};
+$("nm").onclick=function(){cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);renderCal();};
+$("th").onclick=function(){
+ var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+ r.setAttribute("data-theme",dark?"light":"dark");
+};
+function load(){sb.from("turnos").select("*").then(function(r){
+ if(r.error){sy("⚠ Sin conexión");return;}
+ appts=r.data||[];save();sy("☁ Sincronizada");purge();
+ if(!$("dlg").open)show(view);
+});}
+function start(){$("lg").hidden=true;sy("Conectando…");load();
+ sb.channel("turnos").on("postgres_changes",{event:"*",schema:"public",table:"turnos"},load).subscribe();}
+function login(){
+ $("le").textContent="";
+ sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){
+  if(r.error){$("le").textContent="Email o contraseña incorrectos";return;}
+  $("pw").value="";start();
+ });
+}
+function signup(){
+ $("le").textContent="";
+ var pass=$("pw").value;
+ if(pass.length<6){$("le").textContent="La contraseña debe tener al menos 6 caracteres";return;}
+ sb.auth.signUp({email:$("em").value.trim(),password:pass}).then(function(r){
+  if(r.error){$("le").textContent="No se pudo crear la cuenta: "+r.error.message;return;}
+  if(r.data&&r.data.session){$("pw").value="";start();}
+  else{$("le").textContent="Te mandamos un email para confirmar la cuenta. Después tocá Entrar.";}
+ });
+}
+$("lr").onclick=function(){if(sb)signup();};
+$("lb").onclick=login;
+$("pw").onkeydown=function(e){if(e.key==="Enter")login();};
+$("so").onclick=function(){if(!sb)return;sb.auth.signOut().then(function(){appts=[];save();show(view);$("lg").hidden=false;});};
+purge();show("w");
+if(window.supabase&&SUPABASE_URL.indexOf("http")===0){
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ sb.auth.getSession().then(function(r){
+  if(r.data&&r.data.session)start();else{appts=[];show(view);$("lg").hidden=false;}
+ });
+}else{sy("Falta configurar Supabase (ver LEEME)");}
+setInterval(function(){if(purge()&&!$("dlg").open)show(view);},60000);
+})();
+</script>
+</body>
+</html>
