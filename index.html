@@ -170,7 +170,7 @@ var DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
 var MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 var appts=[];
 try{appts=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(appts))appts=[];}catch(e){appts=[];}
-var SUPABASE_URL="PEGAR_URL_AQUI",SUPABASE_KEY="PEGAR_CLAVE_AQUI";
+var SUPABASE_URL="https://hudjjumvbcdbdjppyfmv.supabase.co/rest/v1/",SUPABASE_KEY="sb_publishable_LfPh9PzDaQK87hz5iIQ3Xg_yb3J-TmQ";
 var sb=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(appts));}catch(e){}}
 function sy(t){document.getElementById("sy").textContent=t;}
