@@ -226,7 +226,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
  <label for="contact" id="lbl-contact">Contacto (teléfono / Instagram)</label><input type="text" id="contact" maxlength="60" placeholder="Ej: 342 555-1234 o @usuario">
  <div id="cli-email-wrap" hidden>
   <label for="cli-email">Email para recordatorio (1h antes)</label>
-  <input type="email" id="cli-email" maxlength="120" placeholder="tuemail@ejemplo.com">
+  <input type="email" id="cli-email" name="client_reminder_contact" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="tuemail@ejemplo.com">
  </div>
  <label for="what" id="lbl-what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
  <label class="chk" id="chk-rec-wrap"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
@@ -363,7 +363,7 @@ function openDlg(ds,h){
  $("lbl-what").textContent=pubMode?"A qué venís / servicio":"A qué viene";
  $("chk-rec-wrap").style.display=pubMode?"none":"flex";
  $("cli-email-wrap").hidden=!pubMode||isMinePub;
- if(pubMode&&!isMinePub)$("cli-email").value=(me&&me.email)?me.email:"";
+ if(pubMode&&!isMinePub)$("cli-email").value="";
  $("who").value=a?a.who:"";
  $("contact").value=a?(a.contact||""):"";
  $("what").value=a?a.what:"";
@@ -574,11 +574,14 @@ $("ac-save-pass").onclick=function(){
  });
 };
 
-function load(){sb.from("turnos").select("*").then(function(r){
- if(r.error){sy("⚠ Sin conexión");return;}
- appts=r.data||[];save();sy("☁ Sincronizada");purge();
- if(!$("dlg").open&&view!=="p")show(view);
-});}
+function load(){
+ if(!me)return;
+ sb.from("turnos").select("*").eq("user_id",me.id).then(function(r){
+  if(r.error){sy("⚠ Sin conexión");return;}
+  appts=r.data||[];save();sy("☁ Sincronizada");purge();
+  if(!$("dlg").open&&view!=="p")show(view);
+ });
+}
 function updateClientBar(){
  if(me){
   $("cli-badge").textContent="👤 "+me.email;
@@ -597,8 +600,12 @@ function start(){
   return;
  }
  sy("Conectando…");
- sb.auth.getUser().then(function(r){me=r.data.user;loadProfile();load();});
- sb.channel("turnos").on("postgres_changes",{event:"*",schema:"public",table:"turnos"},load).subscribe();
+ sb.auth.getUser().then(function(r){
+  me=r.data.user;
+  loadProfile();
+  load();
+  sb.channel("turnos-"+me.id).on("postgres_changes",{event:"*",schema:"public",table:"turnos",filter:"user_id=eq."+me.id},load).subscribe();
+ });
 }
 function login(){
  $("le").textContent="";
