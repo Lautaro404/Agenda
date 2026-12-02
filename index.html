@@ -147,7 +147,7 @@ input[type=email],input[type=password]{width:100%;font:inherit;padding:8px;backg
  <div class="cal" style="max-width:340px;width:90%">
   <h2 style="margin:0 0 10px;font-family:Pacifico,cursive;font-weight:400;color:var(--accent)">Girlie 💖</h2>
   <label for="em">Email</label><input type="email" id="em" autocomplete="username">
-  <label for="pw">Contraseña</label><input type="password" id="pw" autocomplete="current-password">
+  <label for="pwd">Contraseña</label><input type="password" id="pwd" autocomplete="current-password">
   <p id="le" style="color:#d12a6b;font-size:13px;min-height:18px;margin:8px 0"></p>
   <button id="lb" class="on" style="width:100%">Entrar</button>
   <button id="lr" style="width:100%;margin-top:10px">Crear cuenta nueva</button>
@@ -170,7 +170,7 @@ var DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
 var MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 var appts=[];
 try{appts=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(appts))appts=[];}catch(e){appts=[];}
-var SUPABASE_URL="https://hudjjumvbcdbdjppyfmv.supabase.co/rest/v1/",SUPABASE_KEY="sb_publishable_LfPh9PzDaQK87hz5iIQ3Xg_yb3J-TmQ";
+var SUPABASE_URL="https://hudjjumvbcdbdjppyfmv.supabase.co",SUPABASE_KEY="sb_publishable_LfPh9PzDaQK87hz5iIQ3Xg_yb3J-TmQ";
 var sb=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(appts));}catch(e){}}
 function sy(t){document.getElementById("sy").textContent=t;}
@@ -292,24 +292,24 @@ function start(){$("lg").hidden=true;sy("Conectando…");load();
  sb.channel("turnos").on("postgres_changes",{event:"*",schema:"public",table:"turnos"},load).subscribe();}
 function login(){
  $("le").textContent="";
- sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){
+ sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pwd").value}).then(function(r){
   if(r.error){$("le").textContent="Email o contraseña incorrectos";return;}
-  $("pw").value="";start();
+  $("pwd").value="";start();
  });
 }
 function signup(){
  $("le").textContent="";
- var pass=$("pw").value;
+ var pass=$("pwd").value;
  if(pass.length<6){$("le").textContent="La contraseña debe tener al menos 6 caracteres";return;}
  sb.auth.signUp({email:$("em").value.trim(),password:pass}).then(function(r){
   if(r.error){$("le").textContent="No se pudo crear la cuenta: "+r.error.message;return;}
-  if(r.data&&r.data.session){$("pw").value="";start();}
+  if(r.data&&r.data.session){$("pwd").value="";start();}
   else{$("le").textContent="Te mandamos un email para confirmar la cuenta. Después tocá Entrar.";}
  });
 }
 $("lr").onclick=function(){if(sb)signup();};
 $("lb").onclick=login;
-$("pw").onkeydown=function(e){if(e.key==="Enter")login();};
+$("pwd").onkeydown=function(e){if(e.key==="Enter")login();};
 $("so").onclick=function(){if(!sb)return;sb.auth.signOut().then(function(){appts=[];save();show(view);$("lg").hidden=false;});};
 purge();show("w");
 if(window.supabase&&SUPABASE_URL.indexOf("http")===0){
