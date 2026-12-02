@@ -61,6 +61,7 @@ button.on,button.on:hover{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);col
 .c.full.busy::after{content:""}
 .c.full b{display:block;font-size:13px;line-height:1.2}
 .c.full span{display:block;line-height:1.25;opacity:.85}
+.c.full small{display:block;font-size:11px;opacity:.75;margin-top:1px}
 .cal{max-width:520px;padding:12px}
 .cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--soft);border-left:1px solid var(--soft)}
@@ -82,14 +83,13 @@ dialog h2::after{content:" 💖"}
 dialog p{margin:0 0 12px;color:var(--mute);font-size:13px}
 label{display:block;font-size:12px;text-transform:uppercase;font-weight:700;margin:10px 0 4px}
 input[type=text],input[type=email],input[type=password],select,textarea{width:100%;font:inherit;padding:8px 10px;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:14px}
-textarea{resize:vertical;min-height:70px}
+textarea{resize:vertical;min-height:66px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
 .chk{display:flex;gap:8px;align-items:center;text-transform:none;margin-top:14px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--accent)}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .note{font-size:12px;color:var(--mute);margin-top:12px}
 #lg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(255,200,224,.94)}
-/* Perfil y tarjeta pública */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .box{padding:20px}
 .box h2{margin:0 0 12px;font-family:"Pacifico",cursive;font-weight:400;color:var(--accent);font-size:22px}
@@ -98,7 +98,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
 .pub-card{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{font-size:13px;min-height:18px;margin:8px 0;color:var(--accent);font-weight:700}
-/* Recortador circular estilo WhatsApp */
 .crop-box{position:relative;width:240px;height:240px;margin:8px auto;border-radius:18px;overflow:hidden;border:3px solid var(--line);background:#1b1018;touch-action:none;cursor:grab;user-select:none}
 .crop-box:active{cursor:grabbing}
 .crop-box canvas{display:block;width:240px;height:240px}
@@ -217,6 +216,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
 <dialog id="dlg">
  <h2 id="dt">Nuevo turno</h2><p id="ds"></p>
  <label for="who" id="lbl-who">Quién viene</label><input type="text" id="who" maxlength="60">
+ <label for="contact" id="lbl-contact">Contacto (teléfono / Instagram)</label><input type="text" id="contact" maxlength="60" placeholder="Ej: 342 555-1234 o @usuario">
  <label for="what" id="lbl-what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
  <label class="chk" id="chk-rec-wrap"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
  <div class="acts">
@@ -298,7 +298,11 @@ function renderWeek(){
     var c=el("div",cls);
     if(a){
      if(pubMode){c.appendChild(el("b","","Ocupado"));}
-     else{c.appendChild(el("b","",(a.rec?"↻ ":"")+a.who));if(a.what)c.appendChild(el("span","",a.what));}
+     else{
+      c.appendChild(el("b","",(a.rec?"↻ ":"")+a.who));
+      if(a.what)c.appendChild(el("span","",a.what));
+      if(a.contact)c.appendChild(el("small","","📞 "+a.contact));
+     }
     }
     if(!past&&(!pubMode||!a)){c.onclick=function(){openDlg(ds,h);};}
     else if(!pubMode&&a){c.onclick=function(){openDlg(ds,h);};}
@@ -335,18 +339,23 @@ function openDlg(ds,h){
  $("dt").textContent=pubMode?"Reservar turno":(a?"Editar turno":"Nuevo turno");
  $("ds").textContent=DN[wd(d)]+" "+d.getDate()+" de "+MN[d.getMonth()]+" · "+pad(h)+":00";
  $("lbl-who").textContent=pubMode?"Tu nombre y apellido":"Quién viene";
- $("lbl-what").textContent=pubMode?"Servicio / Teléfono de contacto":"A qué viene";
+ $("lbl-contact").textContent=pubMode?"Tu teléfono o Instagram":"Contacto (teléfono / Instagram)";
+ $("lbl-what").textContent=pubMode?"A qué venís / servicio":"A qué viene";
  $("chk-rec-wrap").style.display=pubMode?"none":"flex";
- $("who").value=a?a.who:"";$("what").value=a?a.what:"";$("rec").checked=a?!!a.rec:false;
+ $("who").value=a?a.who:"";
+ $("contact").value=a?(a.contact||""):"";
+ $("what").value=a?a.what:"";
+ $("rec").checked=a?!!a.rec:false;
  $("bd").style.display=(!pubMode&&a)?"":"none";
  $("dlg").showModal();$("who").focus();
 }
 $("bs").onclick=function(){
  var who=$("who").value.trim();if(!who){$("who").focus();return;}
+ var contact=$("contact").value.trim();
  var what=$("what").value.trim();
  if(pubMode){
   $("bs").disabled=true;
-  sb.rpc("book_public_slot",{p_user_id:pubProfile.user_id,p_date:cur.ds,p_hour:cur.h,p_who:who,p_what:what}).then(function(r){
+  sb.rpc("book_public_slot",{p_user_id:pubProfile.user_id,p_date:cur.ds,p_hour:cur.h,p_who:who,p_contact:contact,p_what:what}).then(function(r){
    $("bs").disabled=false;
    if(r.error||!r.data){alert("Ese horario ya fue ocupado o no está disponible.");loadPublicSlots();$("dlg").close();return;}
    appts.push({date:cur.ds,hour:cur.h,rec:false});
@@ -357,10 +366,10 @@ $("bs").onclick=function(){
  }
  var rec=$("rec").checked;
  if(cur.a){
-  cur.a.who=who;cur.a.what=what;
+  cur.a.who=who;cur.a.contact=contact;cur.a.what=what;
   if(cur.a.rec!==rec){cur.a.rec=rec;if(rec)cur.a.date=cur.ds;}
  }else{
-  cur.a={id:Date.now()+""+Math.random().toString(36).slice(2,8),date:cur.ds,hour:cur.h,who:who,what:what,rec:rec};appts.push(cur.a);
+  cur.a={id:Date.now()+""+Math.random().toString(36).slice(2,8),date:cur.ds,hour:cur.h,who:who,contact:contact,what:what,rec:rec};appts.push(cur.a);
  }
  put(cur.a);$("dlg").close();show(view);
 };
@@ -384,7 +393,6 @@ function toggleTheme(){
 }
 $("th").onclick=toggleTheme;$("th2").onclick=toggleTheme;
 
-// Selectores de hora en Perfil
 (function(){
  var h,o1,o2;
  for(h=0;h<=23;h++){
@@ -448,10 +456,9 @@ $("pf-copy").onclick=function(){
  navigator.clipboard.writeText(url).then(function(){$("pf-msg").textContent="🔗 Link copiado: "+url;});
 };
 
-// Recortador de avatar estilo WhatsApp
 var cropState={img:null,x:0,y:0,scale:1,baseScale:1,drag:false,sx:0,sy:0};
 function clampCrop(){
- var cs=cropState,box=240,ring=220,pad=(box-ring)/2;
+ var cs=cropState,ring=220;
  var w=cs.img.width*cs.baseScale*cs.scale,h=cs.img.height*cs.baseScale*cs.scale;
  var maxX=w/2-ring/2,maxY=h/2-ring/2;
  if(cs.x>maxX)cs.x=maxX;if(cs.x<-maxX)cs.x=-maxX;
@@ -562,7 +569,6 @@ $("lb").onclick=login;
 $("pwd").onkeydown=function(e){if(e.key==="Enter")login();};
 $("so").onclick=function(){if(!sb)return;sb.auth.signOut().then(function(){appts=[];me=null;profile=null;save();show("w");$("lg").hidden=false;});};
 
-// Modo reserva pública para clientes (?u=usuario o ?u=uuid)
 function loadPublicSlots(){
  sb.rpc("get_busy_slots",{p_user_id:pubProfile.user_id}).then(function(r){
   appts=r.data||[];renderWeek();
