@@ -54,14 +54,14 @@ button.on,button.on:hover{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);col
 .c.past{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--soft) 6px 7px);cursor:not-allowed;color:var(--mute)}
 .c.todaycol{background-color:color-mix(in srgb,var(--hi) 18%,transparent)}
 .c.full{position:relative;background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);border-left:5px solid var(--accent);border-radius:0 14px 14px 0}
-.c.full.rec{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-left-color:#fff}
+.c.full.rec,.c.full.mine{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-left-color:#fff}
 .c.full.busy{background:var(--soft);color:var(--mute);border-left-color:var(--mute);cursor:not-allowed}
 .c.full::after{content:"✦";position:absolute;right:6px;top:3px;font-size:11px;color:var(--accent)}
-.c.full.rec::after{color:#fff}
+.c.full.rec::after,.c.full.mine::after{color:#fff}
 .c.full.busy::after{content:""}
 .c.full b{display:block;font-size:13px;line-height:1.2}
-.c.full span{display:block;line-height:1.25;opacity:.85}
-.c.full small{display:block;font-size:11px;opacity:.75;margin-top:1px}
+.c.full span{display:block;line-height:1.25;opacity:.9}
+.c.full small{display:block;font-size:11px;opacity:.8;margin-top:1px}
 .cal{max-width:520px;padding:12px}
 .cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--soft);border-left:1px solid var(--soft)}
@@ -95,7 +95,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
 .box h2{margin:0 0 12px;font-family:"Pacifico",cursive;font-weight:400;color:var(--accent);font-size:22px}
 .av-wrap{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .av{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.pub-card{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:16px}
+.pub-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px 18px;margin-bottom:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{font-size:13px;min-height:18px;margin:8px 0;color:var(--accent);font-weight:700}
 .crop-box{position:relative;width:240px;height:240px;margin:8px auto;border-radius:18px;overflow:hidden;border:3px solid var(--line);background:#1b1018;touch-action:none;cursor:grab;user-select:none}
@@ -119,17 +119,22 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
   <button id="so" title="Cerrar sesión">Salir</button>
  </div>
  <div class="bar" id="nav-pub" hidden>
+  <span id="cli-badge" style="font-size:12px;color:var(--mute)"></span>
+  <button id="cli-auth-btn" class="on">👤 Entrar / Registrarme</button>
+  <button id="cli-out-btn" hidden>Salir</button>
   <button id="th2" title="Cambiar tema">◐</button>
  </div>
 </header>
 
 <div id="pub-banner" class="box pub-card" hidden>
- <img id="pub-av" class="av" alt="" hidden>
- <div id="pub-av-ph" class="av">💖</div>
- <div>
-  <b id="pub-name" style="font-size:18px"></b>
-  <div id="pub-rubro" style="font-size:13px;color:var(--accent);font-weight:700"></div>
-  <div id="pub-bio" style="font-size:13px;color:var(--mute);margin-top:2px"></div>
+ <div style="display:flex;align-items:center;gap:14px">
+  <img id="pub-av" class="av" alt="" hidden>
+  <div id="pub-av-ph" class="av">💖</div>
+  <div>
+   <b id="pub-name" style="font-size:18px"></b>
+   <div id="pub-rubro" style="font-size:13px;color:var(--accent);font-weight:700"></div>
+   <div id="pub-bio" style="font-size:13px;color:var(--mute);margin-top:2px"></div>
+  </div>
  </div>
 </div>
 
@@ -204,12 +209,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
 
 <div id="lg" hidden>
  <div class="cal" style="max-width:340px;width:90%">
-  <h2 style="margin:0 0 10px;font-family:Pacifico,cursive;font-weight:400;color:var(--accent)">Girlie 💖</h2>
+  <h2 id="lg-title" style="margin:0 0 10px;font-family:Pacifico,cursive;font-weight:400;color:var(--accent)">Girlie 💖</h2>
+  <p id="lg-sub" style="font-size:12px;color:var(--mute);margin:0 0 8px" hidden>Creá tu cuenta de cliente para ver y gestionar tus turnos reservados.</p>
   <label for="em">Email</label><input type="email" id="em" autocomplete="username">
   <label for="pwd">Contraseña</label><input type="password" id="pwd" autocomplete="current-password">
   <p id="le" style="color:#d12a6b;font-size:13px;min-height:18px;margin:8px 0"></p>
   <button id="lb" class="on" style="width:100%">Entrar</button>
   <button id="lr" style="width:100%;margin-top:10px">Crear cuenta nueva</button>
+  <button id="lg-close" style="width:100%;margin-top:10px" hidden>Volver a la agenda</button>
  </div>
 </div>
 
@@ -217,6 +224,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
  <h2 id="dt">Nuevo turno</h2><p id="ds"></p>
  <label for="who" id="lbl-who">Quién viene</label><input type="text" id="who" maxlength="60">
  <label for="contact" id="lbl-contact">Contacto (teléfono / Instagram)</label><input type="text" id="contact" maxlength="60" placeholder="Ej: 342 555-1234 o @usuario">
+ <div id="cli-email-wrap" hidden>
+  <label for="cli-email">Email para recordatorio (1h antes)</label>
+  <input type="email" id="cli-email" maxlength="120" placeholder="tuemail@ejemplo.com">
+ </div>
  <label for="what" id="lbl-what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
  <label class="chk" id="chk-rec-wrap"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
  <div class="acts">
@@ -294,17 +305,24 @@ function renderWeek(){
    (function(i,h){
     var ds=ymd(addDays(wk,i)),a=at(ds,h),past=slotEnd(ds,h)<=now;
     var cls="c"+(ds===tds?" todaycol":"")+(past?" past":"");
-    if(a)cls+=" full"+(pubMode?" busy":(a.rec?" rec":""));
+    if(a){
+     if(pubMode)cls+=" full"+(a.is_mine?" mine":" busy");
+     else cls+=" full"+(a.rec?" rec":"");
+    }
     var c=el("div",cls);
     if(a){
-     if(pubMode){c.appendChild(el("b","","Ocupado"));}
-     else{
+     if(pubMode&&!a.is_mine){
+      c.appendChild(el("b","","Ocupado"));
+     }else if(pubMode&&a.is_mine){
+      c.appendChild(el("b","","💖 Tu turno ("+a.who+")"));
+      if(a.what)c.appendChild(el("span","",a.what));
+     }else{
       c.appendChild(el("b","",(a.rec?"↻ ":"")+a.who));
       if(a.what)c.appendChild(el("span","",a.what));
       if(a.contact)c.appendChild(el("small","","📞 "+a.contact));
      }
     }
-    if(!past&&(!pubMode||!a)){c.onclick=function(){openDlg(ds,h);};}
+    if(!past&&(!pubMode||!a||a.is_mine)){c.onclick=function(){openDlg(ds,h);};}
     else if(!pubMode&&a){c.onclick=function(){openDlg(ds,h);};}
     g.appendChild(c);
    })(i,h);
@@ -334,33 +352,44 @@ function show(v){
  if(v==="w")renderWeek();else if(v==="c")renderCal();
 }
 function openDlg(ds,h){
- var a=pubMode?null:at(ds,h),d=parse(ds);
+ var a=at(ds,h),d=parse(ds);
+ if(pubMode&&a&&!a.is_mine)return;
  cur={ds:ds,h:h,a:a};
- $("dt").textContent=pubMode?"Reservar turno":(a?"Editar turno":"Nuevo turno");
+ var isMinePub=pubMode&&a&&a.is_mine;
+ $("dt").textContent=isMinePub?"Tu turno reservado":(pubMode?"Reservar turno":(a?"Editar turno":"Nuevo turno"));
  $("ds").textContent=DN[wd(d)]+" "+d.getDate()+" de "+MN[d.getMonth()]+" · "+pad(h)+":00";
  $("lbl-who").textContent=pubMode?"Tu nombre y apellido":"Quién viene";
  $("lbl-contact").textContent=pubMode?"Tu teléfono o Instagram":"Contacto (teléfono / Instagram)";
  $("lbl-what").textContent=pubMode?"A qué venís / servicio":"A qué viene";
  $("chk-rec-wrap").style.display=pubMode?"none":"flex";
+ $("cli-email-wrap").hidden=!pubMode||isMinePub;
+ if(pubMode&&!isMinePub)$("cli-email").value=(me&&me.email)?me.email:"";
  $("who").value=a?a.who:"";
  $("contact").value=a?(a.contact||""):"";
  $("what").value=a?a.what:"";
  $("rec").checked=a?!!a.rec:false;
- $("bd").style.display=(!pubMode&&a)?"":"none";
- $("dlg").showModal();$("who").focus();
+ $("who").disabled=isMinePub;$("contact").disabled=isMinePub;$("what").disabled=isMinePub;
+ $("bs").style.display=isMinePub?"none":"";
+ $("bd").style.display=((!pubMode&&a)||isMinePub)?"":"none";
+ $("bd").textContent=isMinePub?"Cancelar mi turno":"Borrar";
+ $("dlg").showModal();if(!isMinePub)$("who").focus();
 }
 $("bs").onclick=function(){
  var who=$("who").value.trim();if(!who){$("who").focus();return;}
  var contact=$("contact").value.trim();
  var what=$("what").value.trim();
  if(pubMode){
+  var cEmail=$("cli-email").value.trim();
   $("bs").disabled=true;
-  sb.rpc("book_public_slot",{p_user_id:pubProfile.user_id,p_date:cur.ds,p_hour:cur.h,p_who:who,p_contact:contact,p_what:what}).then(function(r){
+  sb.rpc("book_public_slot",{
+   p_user_id:pubProfile.user_id,p_date:cur.ds,p_hour:cur.h,
+   p_who:who,p_contact:contact,p_what:what,p_email:cEmail
+  }).then(function(r){
    $("bs").disabled=false;
    if(r.error||!r.data){alert("Ese horario ya fue ocupado o no está disponible.");loadPublicSlots();$("dlg").close();return;}
-   appts.push({date:cur.ds,hour:cur.h,rec:false});
+   appts.push({id:r.data,date:cur.ds,hour:cur.h,rec:false,is_mine:!!me,who:who,contact:contact,what:what});
    $("dlg").close();renderWeek();
-   alert("¡Turno reservado con éxito! 💖");
+   alert(me?"¡Turno reservado! Ya quedó guardado en tu perfil 💖":"¡Turno reservado! Te enviaremos un recordatorio 1 hora antes 💖");
   });
   return;
  }
@@ -374,6 +403,14 @@ $("bs").onclick=function(){
  put(cur.a);$("dlg").close();show(view);
 };
 $("bd").onclick=function(){
+ if(pubMode&&cur.a&&cur.a.is_mine){
+  if(!window.confirm("¿Seguro que querés cancelar tu turno?"))return;
+  sb.rpc("cancel_my_slot",{p_turno_id:cur.a.id}).then(function(r){
+   if(r.data){appts=appts.filter(function(x){return x.id!==cur.a.id;});renderWeek();}
+   $("dlg").close();
+  });
+  return;
+ }
  var msg=cur.a.rec?"Es un turno fijo: se borrará de todas las semanas. ¿Continuar?":"¿Borrar este turno?";
  if(!window.confirm(msg))return;
  del(cur.a);$("dlg").close();show(view);
@@ -542,8 +579,24 @@ function load(){sb.from("turnos").select("*").then(function(r){
  appts=r.data||[];save();sy("☁ Sincronizada");purge();
  if(!$("dlg").open&&view!=="p")show(view);
 });}
+function updateClientBar(){
+ if(me){
+  $("cli-badge").textContent="👤 "+me.email;
+  $("cli-auth-btn").hidden=true;
+  $("cli-out-btn").hidden=false;
+ }else{
+  $("cli-badge").textContent="";
+  $("cli-auth-btn").hidden=false;
+  $("cli-out-btn").hidden=true;
+ }
+}
 function start(){
- $("lg").hidden=true;sy("Conectando…");
+ $("lg").hidden=true;
+ if(pubMode){
+  sb.auth.getUser().then(function(r){me=r.data.user;updateClientBar();loadPublicSlots();});
+  return;
+ }
+ sy("Conectando…");
  sb.auth.getUser().then(function(r){me=r.data.user;loadProfile();load();});
  sb.channel("turnos").on("postgres_changes",{event:"*",schema:"public",table:"turnos"},load).subscribe();
 }
@@ -568,6 +621,14 @@ $("lr").onclick=function(){if(sb)signup();};
 $("lb").onclick=login;
 $("pwd").onkeydown=function(e){if(e.key==="Enter")login();};
 $("so").onclick=function(){if(!sb)return;sb.auth.signOut().then(function(){appts=[];me=null;profile=null;save();show("w");$("lg").hidden=false;});};
+$("cli-auth-btn").onclick=function(){
+ $("lg-title").textContent="Mi cuenta cliente 💖";
+ $("lg-sub").hidden=false;$("lg-close").hidden=false;$("lg").hidden=false;
+};
+$("lg-close").onclick=function(){$("lg").hidden=true;};
+$("cli-out-btn").onclick=function(){
+ if(!sb)return;sb.auth.signOut().then(function(){me=null;updateClientBar();loadPublicSlots();});
+};
 
 function loadPublicSlots(){
  sb.rpc("get_busy_slots",{p_user_id:pubProfile.user_id}).then(function(r){
@@ -577,7 +638,7 @@ function loadPublicSlots(){
 function initPublic(uParam){
  pubMode=true;
  $("nav-auth").hidden=true;$("nav-pub").hidden=false;
- $("wk-note").textContent="Tocá una celda libre para reservar tu turno 💖";
+ $("wk-note").textContent="Tocá una celda libre para reservar tu turno. Si iniciás sesión, podés ver y cancelar tus reservas 💖";
  var isUuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uParam);
  var q=sb.from("perfiles").select("*");
  q=(isUuid?q.eq("user_id",uParam):q.eq("username",uParam.toLowerCase())).maybeSingle();
@@ -592,7 +653,10 @@ function initPublic(uParam){
   $("pub-rubro").textContent=pubProfile.rubro||"";
   $("pub-bio").textContent=pubProfile.bio||"";
   setAvatarUI("pub-av","pub-av-ph",pubProfile.avatar_url);
-  loadPublicSlots();
+  sb.auth.getSession().then(function(s){
+   if(s.data&&s.data.session){me=s.data.session.user;updateClientBar();}
+   loadPublicSlots();
+  });
  });
 }
 
