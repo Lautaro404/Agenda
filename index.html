@@ -224,9 +224,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
  <h2 id="dt">Nuevo turno</h2><p id="ds"></p>
  <label for="who" id="lbl-who">Quién viene</label><input type="text" id="who" maxlength="60">
  <label for="contact" id="lbl-contact">Contacto (teléfono / Instagram)</label><input type="text" id="contact" maxlength="60" placeholder="Ej: 342 555-1234 o @usuario">
- <div id="cli-email-wrap" hidden>
+ <div id="cli-email-wrap">
   <label for="cli-email">Email para recordatorio (1h antes)</label>
-  <input type="email" id="cli-email" autocomplete="email" maxlength="120" placeholder="tuemail@ejemplo.com">
+  <input type="email" id="cli-email" autocomplete="email" maxlength="120" placeholder="cliente@ejemplo.com">
  </div>
  <label for="what" id="lbl-what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
  <label class="chk" id="chk-rec-wrap"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
@@ -362,8 +362,9 @@ function openDlg(ds,h){
  $("lbl-contact").textContent=pubMode?"Tu teléfono o Instagram":"Contacto (teléfono / Instagram)";
  $("lbl-what").textContent=pubMode?"A qué venís / servicio":"A qué viene";
  $("chk-rec-wrap").style.display=pubMode?"none":"flex";
- $("cli-email-wrap").hidden=!pubMode||isMinePub;
+ $("cli-email-wrap").hidden=isMinePub;
  if(pubMode&&!isMinePub)$("cli-email").value=(me&&me.email)?me.email:"";
+ else if(!pubMode)$("cli-email").value=a?(a.client_email||""):"";
  $("who").value=a?a.who:"";
  $("contact").value=a?(a.contact||""):"";
  $("what").value=a?a.what:"";
@@ -378,8 +379,8 @@ $("bs").onclick=function(){
  var who=$("who").value.trim();if(!who){$("who").focus();return;}
  var contact=$("contact").value.trim();
  var what=$("what").value.trim();
+ var cEmail=$("cli-email").value.trim();
  if(pubMode){
-  var cEmail=$("cli-email").value.trim();
   $("bs").disabled=true;
   sb.rpc("book_public_slot",{
    p_user_id:pubProfile.user_id,p_date:cur.ds,p_hour:cur.h,
@@ -395,10 +396,13 @@ $("bs").onclick=function(){
  }
  var rec=$("rec").checked;
  if(cur.a){
-  cur.a.who=who;cur.a.contact=contact;cur.a.what=what;
+  var emailChanged=(cur.a.client_email||"")!==cEmail;
+  cur.a.who=who;cur.a.contact=contact;cur.a.what=what;cur.a.client_email=cEmail;
+  if(emailChanged)cur.a.reminder_sent=false;
   if(cur.a.rec!==rec){cur.a.rec=rec;if(rec)cur.a.date=cur.ds;}
  }else{
-  cur.a={id:Date.now()+""+Math.random().toString(36).slice(2,8),date:cur.ds,hour:cur.h,who:who,contact:contact,what:what,rec:rec};appts.push(cur.a);
+  cur.a={id:Date.now()+""+Math.random().toString(36).slice(2,8),user_id:me.id,date:cur.ds,hour:cur.h,who:who,contact:contact,what:what,client_email:cEmail,reminder_sent:false,rec:rec};
+  appts.push(cur.a);
  }
  put(cur.a);$("dlg").close();show(view);
 };
@@ -685,3 +689,4 @@ setInterval(function(){if(!pubMode&&purge()&&!$("dlg").open&&view!=="p")show(vie
 </script>
 </body>
 </html>
+
