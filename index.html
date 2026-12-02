@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Girlie">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,118 +21,118 @@ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px
 :root[data-theme="dark"]{--paper:#2a1020;--ink:#ffe3f1;--line:#ff7ab8;--soft:#4a2038;--accent:#ff6fb5;--hi:#7a2a58;--card:#3a1830;--mute:#d49ab9;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background-color:var(--paper);color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
-background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:"Quicksand","Nunito","Trebuchet MS",system-ui,sans-serif;font-weight:500;
+background-image:radial-gradient(#fff 1.5px,transparent 2.5px),radial-gradient(var(--accent) 1.5px,transparent 2.5px),linear-gradient(160deg,var(--paper),var(--soft));
+background-size:46px 46px,83px 83px,100% 100%;background-position:0 0,27px 31px,0 0;background-attachment:fixed;min-height:100vh}
 .wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-h1{margin:0;font-size:28px;letter-spacing:-1px;text-transform:uppercase;background:var(--hi);color:#1b1b1b;padding:2px 10px;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}
-h1 small{font-size:12px;letter-spacing:0;font-weight:400}
+h1{margin:0;font-family:"Pacifico","Brush Script MT",cursive;font-weight:400;text-transform:none;font-size:32px;letter-spacing:0;color:#fff;background:linear-gradient(90deg,#ff7ab8,#ffa6d2,#ff7ab8);border:3px solid #fff;border-radius:999px;padding:4px 22px;box-shadow:0 6px 18px rgba(255,79,163,.45);text-shadow:0 2px 0 rgba(160,30,100,.35)}
+h1::before{content:"✨ ";display:inline-block;animation:tw 2.4s ease-in-out infinite}
+h1::after{content:" 💖";display:inline-block;animation:tw 2.4s ease-in-out .8s infinite}
+h1 small{font-family:"Quicksand",sans-serif;font-size:12px;font-weight:700;opacity:.95}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){h1::before,h1::after{animation:none}}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);padding:6px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
-button:hover{background:var(--hi);color:#1b1b1b}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-button.on{background:var(--ink);color:var(--paper)}
-.range{font-weight:700;min-width:190px;text-align:center;text-transform:uppercase}
-.scroll{overflow-x:auto;border:3px solid var(--line);background:var(--card);box-shadow:6px 6px 0 var(--line)}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);padding:6px 14px;cursor:pointer;border-radius:999px;box-shadow:0 3px 0 var(--line);font-weight:700}
+button:hover{background:linear-gradient(135deg,#ffb3d9,#ff8cc6);color:#fff}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button.on,button.on:hover{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-color:#fff;box-shadow:0 3px 0 #c7357f}
+.del{background:#ff8fa8;color:#fff}
+.range{font-family:"Pacifico",cursive;font-weight:400;min-width:190px;text-align:center;font-size:17px;color:var(--accent)}
+.scroll,.cal,dialog,.box{border:3px solid var(--line);background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(224,82,156,.3)}
+.scroll{overflow-x:auto}
 .grid{display:grid;grid-template-columns:64px repeat(7,minmax(120px,1fr));min-width:920px}
-.grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:54px;padding:4px 6px;font-size:12px}
+.grid>div{border-right:1px solid var(--soft);border-bottom:1px solid var(--soft);min-height:54px;padding:4px 6px;font-size:12px}
 .grid>div:nth-child(8n){border-right:0}
-.h{background:var(--ink);color:var(--paper);font-weight:700;text-transform:uppercase;min-height:auto!important;text-align:center;border-color:var(--paper)!important}
-.h.today{background:var(--accent);color:#1b1b1b}
+.h{background:linear-gradient(135deg,#ff7ab8,#ffb0d6);color:#fff;font-weight:700;text-transform:uppercase;min-height:auto!important;text-align:center;border-color:rgba(255,255,255,.55)!important;text-shadow:0 1px 0 rgba(160,30,100,.3)}
+.h.today{background:linear-gradient(135deg,#ff2f92,#ff7ab8);color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .h b{display:block;font-size:18px}
 .hr{background:var(--soft);font-weight:700;text-align:right;color:var(--ink)}
 .c{cursor:pointer;overflow:hidden}
 .c:hover{background:color-mix(in srgb,var(--hi) 45%,transparent)}
 .c.past{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--soft) 6px 7px);cursor:not-allowed;color:var(--mute)}
 .c.todaycol{background-color:color-mix(in srgb,var(--hi) 18%,transparent)}
-.c.full{background:var(--hi);color:#1b1b1b;border-left:5px solid var(--accent)}
-.c.full.rec{background:var(--accent);border-left-color:#1b1b1b}
+.c.full{position:relative;background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);border-left:5px solid var(--accent);border-radius:0 14px 14px 0}
+.c.full.rec{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-left-color:#fff}
+.c.full.busy{background:var(--soft);color:var(--mute);border-left-color:var(--mute);cursor:not-allowed}
+.c.full::after{content:"✦";position:absolute;right:6px;top:3px;font-size:11px;color:var(--accent)}
+.c.full.rec::after{color:#fff}
+.c.full.busy::after{content:""}
 .c.full b{display:block;font-size:13px;line-height:1.2}
 .c.full span{display:block;line-height:1.25;opacity:.85}
-.cal{max-width:520px;border:3px solid var(--line);background:var(--card);box-shadow:6px 6px 0 var(--line);padding:12px}
+.cal{max-width:520px;padding:12px}
 .cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
-.cgrid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.cgrid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);aspect-ratio:1;padding:4px;font-size:13px;position:relative}
-.cgrid .dn{aspect-ratio:auto;background:var(--ink);color:var(--paper);text-align:center;font-weight:700;padding:3px;font-size:11px;text-transform:uppercase}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--soft);border-left:1px solid var(--soft)}
+.cgrid>div{border-right:1px solid var(--soft);border-bottom:1px solid var(--soft);aspect-ratio:1;padding:4px;font-size:13px;position:relative}
+.cgrid .dn{aspect-ratio:auto;background:linear-gradient(135deg,#ff7ab8,#ffb0d6);color:#fff;text-align:center;font-weight:700;padding:3px;font-size:11px;text-transform:uppercase}
 .cgrid .d{cursor:pointer}
-.cgrid .d:hover{outline:3px solid var(--accent);outline-offset:-3px}
-.cgrid .d.has{background:var(--hi);color:#1b1b1b;font-weight:700}
-.cgrid .d.has::after{content:attr(data-n);position:absolute;right:4px;bottom:3px;background:var(--ink);color:var(--paper);font-size:10px;padding:0 5px}
-.cgrid .d.today{box-shadow:inset 0 0 0 3px var(--accent)}
+.cgrid .d:hover{outline:3px solid var(--accent);outline-offset:-3px;border-radius:14px}
+.cgrid .d.has{background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);font-weight:700;border-radius:14px}
+.cgrid .d.has::before{content:"♡";position:absolute;left:5px;bottom:3px;font-size:12px;color:var(--accent)}
+.cgrid .d.has::after{content:attr(data-n);position:absolute;right:4px;bottom:3px;background:var(--accent);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}
+.cgrid .d.today{box-shadow:inset 0 0 0 3px var(--accent);border-radius:14px}
 .cgrid .out{background:transparent}
 .legend{margin-top:12px;font-size:12px;color:var(--mute)}
-.legend i{display:inline-block;width:12px;height:12px;background:var(--hi);border:1px solid var(--line);vertical-align:middle;margin-right:4px}
-dialog{border:3px solid var(--line);background:var(--card);color:var(--ink);padding:18px;box-shadow:8px 8px 0 var(--line);width:min(400px,92vw);font-family:inherit}
+.legend i{display:inline-block;width:12px;height:12px;background:var(--hi);border:1px solid var(--accent);border-radius:50%;vertical-align:middle;margin-right:4px}
+dialog{color:var(--ink);padding:18px;width:min(400px,92vw);font-family:inherit}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h2{margin:0 0 4px;font-size:18px;text-transform:uppercase}
+dialog h2::after{content:" 💖"}
 dialog p{margin:0 0 12px;color:var(--mute);font-size:13px}
 label{display:block;font-size:12px;text-transform:uppercase;font-weight:700;margin:10px 0 4px}
-input[type=text],textarea{width:100%;font:inherit;padding:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;font:inherit;padding:8px 10px;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:14px}
 textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--soft)}
 .chk{display:flex;gap:8px;align-items:center;text-transform:none;margin-top:14px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--accent)}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.del{background:var(--accent);color:#1b1b1b}
 .note{font-size:12px;color:var(--mute);margin-top:12px}
-/* ===== Girlie ===== */
-body{font-family:"Quicksand","Nunito","Trebuchet MS",system-ui,sans-serif;font-weight:500;background-image:radial-gradient(#fff 1.5px,transparent 2.5px),radial-gradient(var(--accent) 1.5px,transparent 2.5px),linear-gradient(160deg,var(--paper),var(--soft));background-size:46px 46px,83px 83px,100% 100%;background-position:0 0,27px 31px,0 0;background-attachment:fixed}
-h1{font-family:"Pacifico","Brush Script MT",cursive;font-weight:400;text-transform:none;font-size:32px;letter-spacing:0;color:#fff;background:linear-gradient(90deg,#ff7ab8,#ffa6d2,#ff7ab8);border:3px solid #fff;border-radius:999px;padding:4px 22px;box-shadow:0 6px 18px rgba(255,79,163,.45);text-shadow:0 2px 0 rgba(160,30,100,.35)}
-h1::before{content:"✨ ";display:inline-block;animation:tw 2.4s ease-in-out infinite}
-h1::after{content:" 💖";display:inline-block;animation:tw 2.4s ease-in-out .8s infinite}
-h1 small{font-family:"Quicksand",sans-serif;font-weight:700;opacity:.95}
-@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg)}}
-@media (prefers-reduced-motion:reduce){h1::before,h1::after{animation:none}}
-button{border-radius:999px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;color:var(--ink)}
-button:hover{background:linear-gradient(135deg,#ffb3d9,#ff8cc6);color:#fff}
-button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-button.on,button.on:hover{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-color:#fff;box-shadow:0 3px 0 #c7357f}
-.del{background:#ff8fa8;color:#fff}
-.range{font-family:"Pacifico",cursive;font-weight:400;text-transform:none;font-size:17px;color:var(--accent)}
-.scroll,.cal,dialog{border:3px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(224,82,156,.3)}
-.grid>div{border-right-color:var(--soft);border-bottom-color:var(--soft)}
-.h{background:linear-gradient(135deg,#ff7ab8,#ffb0d6);color:#fff;border-color:rgba(255,255,255,.55)!important;text-shadow:0 1px 0 rgba(160,30,100,.3)}
-.h.today{background:linear-gradient(135deg,#ff2f92,#ff7ab8);color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.hr{background:var(--soft);color:var(--ink)}
-.c.full{position:relative;background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);border-left:5px solid var(--accent);border-radius:0 14px 14px 0}
-.c.full.rec{background:linear-gradient(135deg,#ff7ab8,#ff4fa3);color:#fff;border-left-color:#fff}
-.c.full::after{content:"✦";position:absolute;right:6px;top:3px;font-size:11px;color:var(--accent)}
-.c.full.rec::after{color:#fff}
-.cgrid{border-color:var(--soft)}
-.cgrid>div{border-right-color:var(--soft);border-bottom-color:var(--soft)}
-.cgrid .dn{background:linear-gradient(135deg,#ff7ab8,#ffb0d6);color:#fff}
-.cgrid .d.has{background:linear-gradient(135deg,var(--hi),var(--soft));color:var(--ink);border-radius:14px}
-.cgrid .d.has::before{content:"♡";position:absolute;left:5px;bottom:3px;font-size:12px;color:var(--accent)}
-.cgrid .d.has::after{background:var(--accent);color:#fff;border-radius:999px}
-.cgrid .d.today{box-shadow:inset 0 0 0 3px var(--accent);border-radius:14px}
-.cgrid .d:hover{border-radius:14px}
-.legend i{border-radius:50%;border-color:var(--accent)}
-dialog h2::after{content:" 💖"}
-input[type=text],textarea{border-radius:14px;border-color:var(--line)}
-input:focus,textarea:focus{outline:3px solid var(--soft)}
 #lg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(255,200,224,.94)}
 #lg[hidden]{display:none}
-input[type=email],input[type=password]{width:100%;font:inherit;padding:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:14px}
+/* Perfil y tarjeta pública */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.box{padding:20px}
+.box h2{margin:0 0 12px;font-family:"Pacifico",cursive;font-weight:400;color:var(--accent);font-size:22px}
+.av-wrap{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.av{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.pub-card{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{font-size:13px;min-height:18px;margin:8px 0;color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <h1>Girlie <small>agenda de turnos</small></h1>
- <div class="bar">
+ <h1 id="brand">Girlie <small>agenda de turnos</small></h1>
+ <div class="bar" id="nav-auth">
   <button id="tw" class="on">Semana</button>
   <button id="tc">Calendario</button>
+  <button id="tp">Perfil</button>
   <button id="th" title="Cambiar tema">◐</button>
   <span id="sy" style="font-size:12px;color:var(--mute)"></span>
   <button id="so" title="Cerrar sesión">Salir</button>
  </div>
+ <div class="bar" id="nav-pub" hidden>
+  <button id="th2" title="Cambiar tema">◐</button>
+ </div>
 </header>
+
+<div id="pub-banner" class="box pub-card" hidden>
+ <img id="pub-av" class="av" alt="" hidden>
+ <div id="pub-av-ph" class="av">💖</div>
+ <div>
+  <b id="pub-name" style="font-size:18px"></b>
+  <div id="pub-rubro" style="font-size:13px;color:var(--accent);font-weight:700"></div>
+  <div id="pub-bio" style="font-size:13px;color:var(--mute);margin-top:2px"></div>
+ </div>
+</div>
 
 <section id="vw">
  <div class="bar" style="margin-bottom:12px">
   <button id="pw">←</button><span class="range" id="rw"></span><button id="nw">→</button><button id="td">Hoy</button>
  </div>
  <div class="scroll"><div class="grid" id="g"></div></div>
- <p class="note">Tocá una celda libre para agendar. Los turnos fijos (↻) se repiten todas las semanas y los demás se borran solos cuando pasa su horario.</p>
+ <p class="note" id="wk-note">Tocá una celda libre para agendar. Los turnos fijos (↻) se repiten todas las semanas y los demás se borran solos cuando pasa su horario.</p>
 </section>
 
 <section id="vc" hidden>
@@ -139,6 +140,58 @@ input[type=email],input[type=password]{width:100%;font:inherit;padding:8px;backg
   <div class="top"><button id="pm">←</button><b class="range" id="rm"></b><button id="nm">→</button></div>
   <div class="cgrid" id="cg"></div>
   <div class="legend"><i></i>Día con al menos una visita (el número indica cuántas). Tocá un día para ver su semana.</div>
+ </div>
+</section>
+
+<section id="vp" hidden>
+ <div class="pgrid">
+  <div class="box">
+   <h2>Mi Perfil 💖</h2>
+   <div class="av-wrap">
+    <img id="pf-av" class="av" alt="" hidden>
+    <div id="pf-av-ph" class="av">✨</div>
+    <div>
+     <label for="pf-file" style="margin:0 0 6px">Foto de perfil</label>
+     <input type="file" id="pf-file" accept="image/*" style="font-size:12px">
+    </div>
+   </div>
+   <label for="pf-name">Nombre o marca</label>
+   <input type="text" id="pf-name" maxlength="50" placeholder="Ej: Valentina Studio">
+   <label for="pf-user">Usuario (para tu link público)</label>
+   <input type="text" id="pf-user" maxlength="30" placeholder="Ej: valentina">
+   <label for="pf-rubro">A qué te dedicás</label>
+   <input type="text" id="pf-rubro" maxlength="60" placeholder="Ej: Diseño de indumentaria / Uñas / Asesoría">
+   <label for="pf-bio">Descripción corta</label>
+   <textarea id="pf-bio" maxlength="200" placeholder="Dirección, condiciones o info para tus clientes..."></textarea>
+   <div class="row2">
+    <div>
+     <label for="pf-h0">Hora inicio</label>
+     <select id="pf-h0"></select>
+    </div>
+    <div>
+     <label for="pf-h1">Hora fin</label>
+     <select id="pf-h1"></select>
+    </div>
+   </div>
+   <p class="msg" id="pf-msg"></p>
+   <div class="acts" style="justify-content:space-between">
+    <button id="pf-copy" type="button">🔗 Copiar link clientes</button>
+    <button id="pf-save" class="on" type="button">Guardar perfil</button>
+   </div>
+  </div>
+
+  <div class="box">
+   <h2>Cuenta y Seguridad 🔒</h2>
+   <p style="font-size:13px;color:var(--mute);margin-top:0">Actualizá tu correo de acceso o cambiá tu contraseña.</p>
+   <label for="ac-email">Email de la cuenta</label>
+   <input type="email" id="ac-email">
+   <button id="ac-save-email" style="margin-top:10px;width:100%">Actualizar email</button>
+   <hr style="border:0;border-top:1px solid var(--soft);margin:18px 0">
+   <label for="ac-pass">Nueva contraseña (mín. 6 caracteres)</label>
+   <input type="password" id="ac-pass" autocomplete="new-password">
+   <button id="ac-save-pass" style="margin-top:10px;width:100%">Cambiar contraseña</button>
+   <p class="msg" id="ac-msg"></p>
+  </div>
  </div>
 </section>
 </div>
@@ -153,11 +206,12 @@ input[type=email],input[type=password]{width:100%;font:inherit;padding:8px;backg
   <button id="lr" style="width:100%;margin-top:10px">Crear cuenta nueva</button>
  </div>
 </div>
+
 <dialog id="dlg">
  <h2 id="dt">Nuevo turno</h2><p id="ds"></p>
- <label for="who">Quién viene</label><input type="text" id="who" maxlength="60">
- <label for="what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
- <label class="chk"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
+ <label for="who" id="lbl-who">Quién viene</label><input type="text" id="who" maxlength="60">
+ <label for="what" id="lbl-what">A qué viene</label><textarea id="what" maxlength="300"></textarea>
+ <label class="chk" id="chk-rec-wrap"><input type="checkbox" id="rec"> Fijar: repetir todas las semanas</label>
  <div class="acts">
   <button id="bd" class="del">Borrar</button><button id="bc">Cancelar</button><button id="bs" class="on">Guardar</button>
  </div>
@@ -168,12 +222,13 @@ input[type=email],input[type=password]{width:100%;font:inherit;padding:8px;backg
 var KEY="grilie.v1",H0=8,H1=20;
 var DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
 var MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-var appts=[];
-try{appts=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(appts))appts=[];}catch(e){appts=[];}
+var appts=[],me=null,profile=null,pubMode=false,pubProfile=null;
 var SUPABASE_URL="https://hudjjumvbcdbdjppyfmv.supabase.co",SUPABASE_KEY="sb_publishable_LfPh9PzDaQK87hz5iIQ3Xg_yb3J-TmQ";
 var sb=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(appts));}catch(e){}}
-function sy(t){document.getElementById("sy").textContent=t;}
+var $=function(id){return document.getElementById(id);};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function save(){if(pubMode)return;try{localStorage.setItem(KEY,JSON.stringify(appts));}catch(e){}}
+function sy(t){$("sy").textContent=t;}
 function put(a){save();if(!sb)return;sb.from("turnos").upsert(a).then(function(r){if(r.error)sy("⚠ No se pudo guardar");});}
 function del(a){appts=appts.filter(function(x){return x.id!==a.id;});save();if(!sb)return;sb.from("turnos").delete().eq("id",a.id).then(function(){});}
 function pad(n){return n<10?"0"+n:""+n;}
@@ -184,6 +239,7 @@ function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.se
 function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
 function slotEnd(ds,h){var d=parse(ds);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h+1);}
 function purge(){
+ if(pubMode)return false;
  var now=new Date(),gone=appts.filter(function(a){return !a.rec&&slotEnd(a.date,a.hour)<=now;});
  gone.forEach(function(a){del(a);});
  return gone.length>0;
@@ -194,12 +250,9 @@ function at(ds,h){
  for(i=0;i<appts.length;i++){a=appts[i];if(a.rec&&a.hour===h&&wd(parse(a.date))===wd(d)&&parse(a.date)<=d)return a;}
  return null;
 }
-function countDay(ds){
- var c=0,h;for(h=H0;h<H1;h++){if(at(ds,h))c++;}return c;
-}
+function countDay(ds){var c=0,h;for(h=H0;h<H1;h++){if(at(ds,h))c++;}return c;}
+
 var view="w",wk=monday(new Date()),cm=new Date(new Date().getFullYear(),new Date().getMonth(),1),cur=null;
-var $=function(id){return document.getElementById(id);};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 
 function renderWeek(){
  var g=$("g");g.innerHTML="";
@@ -216,9 +269,15 @@ function renderWeek(){
   for(i=0;i<7;i++){
    (function(i,h){
     var ds=ymd(addDays(wk,i)),a=at(ds,h),past=slotEnd(ds,h)<=now;
-    var c=el("div","c"+(ds===tds?" todaycol":"")+(past?" past":"")+(a?" full"+(a.rec?" rec":""):""));
-    if(a){c.appendChild(el("b","",(a.rec?"↻ ":"")+a.who));if(a.what)c.appendChild(el("span","",a.what));}
-    if(!past||a){c.onclick=function(){openDlg(ds,h);};}
+    var cls="c"+(ds===tds?" todaycol":"")+(past?" past":"");
+    if(a)cls+=" full"+(pubMode?" busy":(a.rec?" rec":""));
+    var c=el("div",cls);
+    if(a){
+     if(pubMode){c.appendChild(el("b","","Ocupado"));}
+     else{c.appendChild(el("b","",(a.rec?"↻ ":"")+a.who));if(a.what)c.appendChild(el("span","",a.what));}
+    }
+    if(!past&&(!pubMode||!a)){c.onclick=function(){openDlg(ds,h);};}
+    else if(!pubMode&&a){c.onclick=function(){openDlg(ds,h);};}
     g.appendChild(c);
    })(i,h);
   }
@@ -242,22 +301,37 @@ function renderCal(){
  }
 }
 function show(v){
- view=v;$("vw").hidden=v!=="w";$("vc").hidden=v!=="c";
- $("tw").className=v==="w"?"on":"";$("tc").className=v==="c"?"on":"";
- if(v==="w")renderWeek();else renderCal();
+ view=v;$("vw").hidden=v!=="w";$("vc").hidden=v!=="c";$("vp").hidden=v!=="p";
+ $("tw").className=v==="w"?"on":"";$("tc").className=v==="c"?"on":"";$("tp").className=v==="p"?"on":"";
+ if(v==="w")renderWeek();else if(v==="c")renderCal();
 }
 function openDlg(ds,h){
- var a=at(ds,h),d=parse(ds);
+ var a=pubMode?null:at(ds,h),d=parse(ds);
  cur={ds:ds,h:h,a:a};
- $("dt").textContent=a?"Editar turno":"Nuevo turno";
+ $("dt").textContent=pubMode?"Reservar turno":(a?"Editar turno":"Nuevo turno");
  $("ds").textContent=DN[wd(d)]+" "+d.getDate()+" de "+MN[d.getMonth()]+" · "+pad(h)+":00";
+ $("lbl-who").textContent=pubMode?"Tu nombre y apellido":"Quién viene";
+ $("lbl-what").textContent=pubMode?"Servicio / Teléfono de contacto":"A qué viene";
+ $("chk-rec-wrap").style.display=pubMode?"none":"flex";
  $("who").value=a?a.who:"";$("what").value=a?a.what:"";$("rec").checked=a?!!a.rec:false;
- $("bd").style.display=a?"":"none";
+ $("bd").style.display=(!pubMode&&a)?"":"none";
  $("dlg").showModal();$("who").focus();
 }
 $("bs").onclick=function(){
  var who=$("who").value.trim();if(!who){$("who").focus();return;}
- var what=$("what").value.trim(),rec=$("rec").checked;
+ var what=$("what").value.trim();
+ if(pubMode){
+  $("bs").disabled=true;
+  sb.rpc("book_public_slot",{p_user_id:pubProfile.user_id,p_date:cur.ds,p_hour:cur.h,p_who:who,p_what:what}).then(function(r){
+   $("bs").disabled=false;
+   if(r.error||!r.data){alert("Ese horario ya fue ocupado o no está disponible.");loadPublicSlots();$("dlg").close();return;}
+   appts.push({date:cur.ds,hour:cur.h,rec:false});
+   $("dlg").close();renderWeek();
+   alert("¡Turno reservado con éxito! 💖");
+  });
+  return;
+ }
+ var rec=$("rec").checked;
  if(cur.a){
   cur.a.who=who;cur.a.what=what;
   if(cur.a.rec!==rec){cur.a.rec=rec;if(rec)cur.a.date=cur.ds;}
@@ -274,22 +348,130 @@ $("bd").onclick=function(){
 $("bc").onclick=function(){$("dlg").close();};
 $("tw").onclick=function(){show("w");};
 $("tc").onclick=function(){show("c");};
+$("tp").onclick=function(){show("p");};
 $("pw").onclick=function(){wk=addDays(wk,-7);renderWeek();};
 $("nw").onclick=function(){wk=addDays(wk,7);renderWeek();};
 $("td").onclick=function(){wk=monday(new Date());renderWeek();};
 $("pm").onclick=function(){cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);renderCal();};
 $("nm").onclick=function(){cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);renderCal();};
-$("th").onclick=function(){
+function toggleTheme(){
  var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme:dark)").matches);
  r.setAttribute("data-theme",dark?"light":"dark");
+}
+$("th").onclick=toggleTheme;$("th2").onclick=toggleTheme;
+
+// Selectores de hora en Perfil
+(function(){
+ var h,o1,o2;
+ for(h=0;h<=23;h++){
+  o1=el("option","",pad(h)+":00");o1.value=h;$("pf-h0").appendChild(o1);
+  o2=el("option","",pad(h)+":00");o2.value=h;$("pf-h1").appendChild(o2);
+ }
+})();
+
+function applyHours(p){
+ H0=(p&&typeof p.hour_start==="number")?p.hour_start:8;
+ H1=(p&&typeof p.hour_end==="number"&&p.hour_end>H0)?p.hour_end:20;
+}
+function setAvatarUI(imgId,phId,url){
+ if(url){$(imgId).src=url;$(imgId).hidden=false;$(phId).hidden=true;}
+ else{$(imgId).hidden=true;$(phId).hidden=false;}
+}
+function loadProfile(){
+ if(!me)return;
+ $("ac-email").value=me.email||"";
+ sb.from("perfiles").select("*").eq("user_id",me.id).maybeSingle().then(function(r){
+  profile=r.data||{user_id:me.id,username:"",display_name:"",rubro:"",bio:"",avatar_url:"",hour_start:8,hour_end:20};
+  $("pf-name").value=profile.display_name||"";
+  $("pf-user").value=profile.username||"";
+  $("pf-rubro").value=profile.rubro||"";
+  $("pf-bio").value=profile.bio||"";
+  $("pf-h0").value=profile.hour_start??8;
+  $("pf-h1").value=profile.hour_end??20;
+  setAvatarUI("pf-av","pf-av-ph",profile.avatar_url);
+  applyHours(profile);
+  if(profile.display_name)$("brand").innerHTML=profile.display_name+" <small>agenda</small>";
+  if(view==="w")renderWeek();
+ });
+}
+$("pf-save").onclick=function(){
+ $("pf-msg").textContent="Guardando…";
+ var u=$("pf-user").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");
+ $("pf-user").value=u;
+ var h0=+$("pf-h0").value,h1=+$("pf-h1").value;
+ if(h1<=h0){$("pf-msg").textContent="La hora de fin debe ser mayor a la de inicio";return;}
+ var row={
+  user_id:me.id,
+  username:u||null,
+  display_name:$("pf-name").value.trim(),
+  rubro:$("pf-rubro").value.trim(),
+  bio:$("pf-bio").value.trim(),
+  avatar_url:(profile&&profile.avatar_url)||"",
+  hour_start:h0,
+  hour_end:h1,
+  updated_at:new Date().toISOString()
+ };
+ sb.from("perfiles").upsert(row).then(function(r){
+  if(r.error){$("pf-msg").textContent=r.error.code==="23505"?"Ese nombre de usuario ya está en uso":"Error al guardar: "+r.error.message;return;}
+  profile=row;applyHours(profile);
+  if(profile.display_name)$("brand").innerHTML=profile.display_name+" <small>agenda</small>";
+  $("pf-msg").textContent="✔ Perfil guardado";
+ });
 };
+$("pf-copy").onclick=function(){
+ var slug=(profile&&profile.username)?profile.username:me.id;
+ var url=location.origin+location.pathname+"?u="+encodeURIComponent(slug);
+ navigator.clipboard.writeText(url).then(function(){$("pf-msg").textContent="🔗 Link copiado: "+url;});
+};
+$("pf-file").onchange=function(e){
+ var f=e.target.files[0];if(!f||!me)return;
+ $("pf-msg").textContent="Subiendo foto…";
+ var img=new Image(),rd=new FileReader();
+ rd.onload=function(ev){img.src=ev.target.result;};
+ img.onload=function(){
+  var cv=document.createElement("canvas"),sz=260;cv.width=sz;cv.height=sz;
+  var ctx=cv.getContext("2d"),min=Math.min(img.width,img.height);
+  ctx.drawImage(img,(img.width-min)/2,(img.height-min)/2,min,min,0,0,sz,sz);
+  cv.toBlob(function(blob){
+   var path=me.id+"/avatar.jpg";
+   sb.storage.from("avatars").upload(path,blob,{upsert:true,contentType:"image/jpeg"}).then(function(up){
+    if(up.error){$("pf-msg").textContent="Error subiendo imagen: "+up.error.message;return;}
+    var pub=sb.storage.from("avatars").getPublicUrl(path).data.publicUrl+"?t="+Date.now();
+    profile=profile||{user_id:me.id};profile.avatar_url=pub;
+    sb.from("perfiles").upsert({user_id:me.id,avatar_url:pub}).then(function(){
+     setAvatarUI("pf-av","pf-av-ph",pub);
+     $("pf-msg").textContent="✔ Foto actualizada";
+    });
+   });
+  },"image/jpeg",0.82);
+ };
+ rd.readAsDataURL(f);
+};
+$("ac-save-email").onclick=function(){
+ var em=$("ac-email").value.trim();if(!em)return;
+ sb.auth.updateUser({email:em}).then(function(r){
+  $("ac-msg").textContent=r.error?r.error.message:"Te enviamos un mail de confirmación al nuevo correo.";
+ });
+};
+$("ac-save-pass").onclick=function(){
+ var p=$("ac-pass").value;
+ if(p.length<6){$("ac-msg").textContent="La contraseña debe tener al menos 6 caracteres";return;}
+ sb.auth.updateUser({password:p}).then(function(r){
+  if(r.error){$("ac-msg").textContent=r.error.message;return;}
+  $("ac-pass").value="";$("ac-msg").textContent="✔ Contraseña actualizada";
+ });
+};
+
 function load(){sb.from("turnos").select("*").then(function(r){
  if(r.error){sy("⚠ Sin conexión");return;}
  appts=r.data||[];save();sy("☁ Sincronizada");purge();
- if(!$("dlg").open)show(view);
+ if(!$("dlg").open&&view!=="p")show(view);
 });}
-function start(){$("lg").hidden=true;sy("Conectando…");load();
- sb.channel("turnos").on("postgres_changes",{event:"*",schema:"public",table:"turnos"},load).subscribe();}
+function start(){
+ $("lg").hidden=true;sy("Conectando…");
+ sb.auth.getUser().then(function(r){me=r.data.user;loadProfile();load();});
+ sb.channel("turnos").on("postgres_changes",{event:"*",schema:"public",table:"turnos"},load).subscribe();
+}
 function login(){
  $("le").textContent="";
  sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pwd").value}).then(function(r){
@@ -310,15 +492,50 @@ function signup(){
 $("lr").onclick=function(){if(sb)signup();};
 $("lb").onclick=login;
 $("pwd").onkeydown=function(e){if(e.key==="Enter")login();};
-$("so").onclick=function(){if(!sb)return;sb.auth.signOut().then(function(){appts=[];save();show(view);$("lg").hidden=false;});};
-purge();show("w");
+$("so").onclick=function(){if(!sb)return;sb.auth.signOut().then(function(){appts=[];me=null;profile=null;save();show("w");$("lg").hidden=false;});};
+
+// Modo reserva pública para clientes (?u=usuario o ?u=uuid)
+function loadPublicSlots(){
+ sb.rpc("get_busy_slots",{p_user_id:pubProfile.user_id}).then(function(r){
+  appts=r.data||[];renderWeek();
+ });
+}
+function initPublic(uParam){
+ pubMode=true;
+ $("nav-auth").hidden=true;$("nav-pub").hidden=false;
+ $("wk-note").textContent="Tocá una celda libre para reservar tu turno 💖";
+ var isUuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uParam);
+ var q=sb.from("perfiles").select("*");
+ q=(isUuid?q.eq("user_id",uParam):q.eq("username",uParam.toLowerCase())).maybeSingle();
+ q.then(function(r){
+  if(!r.data){
+   if(isUuid){pubProfile={user_id:uParam,display_name:"Agenda de turnos"};}
+   else{alert("No se encontró esta agenda.");return;}
+  }else{pubProfile=r.data;}
+  applyHours(pubProfile);
+  $("pub-banner").hidden=false;
+  $("pub-name").textContent=pubProfile.display_name||"Agenda de turnos";
+  $("pub-rubro").textContent=pubProfile.rubro||"";
+  $("pub-bio").textContent=pubProfile.bio||"";
+  setAvatarUI("pub-av","pub-av-ph",pubProfile.avatar_url);
+  loadPublicSlots();
+ });
+}
+
+var params=new URLSearchParams(location.search),uParam=params.get("u");
 if(window.supabase&&SUPABASE_URL.indexOf("http")===0){
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- sb.auth.getSession().then(function(r){
-  if(r.data&&r.data.session)start();else{appts=[];show(view);$("lg").hidden=false;}
- });
-}else{sy("Falta configurar Supabase (ver LEEME)");}
-setInterval(function(){if(purge()&&!$("dlg").open)show(view);},60000);
+ if(uParam){
+  initPublic(uParam);
+ }else{
+  try{appts=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(appts))appts=[];}catch(e){appts=[];}
+  purge();show("w");
+  sb.auth.getSession().then(function(r){
+   if(r.data&&r.data.session)start();else{appts=[];show("w");$("lg").hidden=false;}
+  });
+ }
+}
+setInterval(function(){if(!pubMode&&purge()&&!$("dlg").open&&view!=="p")show(view);},60000);
 })();
 </script>
 </body>
